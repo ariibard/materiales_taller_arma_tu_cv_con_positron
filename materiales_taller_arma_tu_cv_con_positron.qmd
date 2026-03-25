@@ -1,0 +1,118 @@
+---
+title: "CV de Harry Potter"
+author:
+  firstname: Harry
+  lastname: Potter
+  address: "En algún lugar"
+  position: "Analista de datos"
+  contacts:
+    - icon: fa envelope
+      text: ae@example.com
+      url: "mailto:ae@example.com"
+    - icon: assets/icon/bi-house-fill.svg
+      text: miportfolio.com
+      url: https://miportfolio.com
+    - icon: fa brands github
+      text: GitHub
+      url: https://github.com/harrypotter
+    - icon: fa brands linkedin
+      text: LinkedIn
+      url: https://linkedin.com/in/hp
+    - icon: fa brands x-twitter
+      text: twitter
+      url: https://twitter.com/hp
+format: awesomecv-typst
+brand:
+  typography: 
+    fonts:
+      - family: Roboto
+        source: google
+        weight: [100, 400, 700]
+      - family: Source Sans 3
+        source: google
+        weight: [100, 400, 700]
+        style: [normal, italic]
+    base: Source Sans 3
+  color:
+    primary: "#fd8e73"
+    link: "#181a77"
+  defaults: 
+    awesomecv-typst:
+      font-header: Roboto
+execute: 
+  echo: false
+  warning: false
+
+---
+
+
+## Educación
+
+```{r}
+#| output: asis
+
+library(tidyverse)
+library(typstcv)
+
+
+df_cv <- readxl::read_excel('harry_potter_cv_es.xlsx') |> 
+  mutate(start = as_date(start),
+  end = as_date(end)) |> 
+    drop_na(start)
+
+df_cv |> 
+  filter(section == 'educacion') |> 
+  format_date(end = "end", sort_by = "start") |>
+  resume_entry(title = "role",
+               description = "institution",
+               details = "descripcion")
+```
+
+## Experiencia laboral
+
+```{r}
+#| output: asis
+
+df_cv |>
+  filter(section == 'experiencia_laboral') |> 
+  format_date(end = "end",
+   sort_by = "start",
+  date_format = "%Y",
+  sep = "->") |>
+  typstcv::resume_entry(title = "role",
+               description = "institution")
+```
+
+## Experiencia docente
+
+```{r}
+#| output: asis
+
+df_cv |>
+  filter(section == 'experiencia_docente') |> 
+  format_date(end = "end",
+   sort_by = "start",
+  date_format = "%Y",
+  sep = "->",
+    ) |>
+  resume_entry(title = "role",
+               description = "institution",
+               details = c("description"),
+               location = "location")
+```
+
+## Investigación 
+
+
+```{r}
+#| output: asis
+
+df_cv |> 
+  filter(section == 'investigacion')|>
+  format_date(end = "end", sort_by = "start") |>
+  resume_entry(title = "role",
+               description = "project",
+               location = "institution",
+               details = "description",
+               date = "start") 
+```
